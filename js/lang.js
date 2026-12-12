@@ -31,7 +31,7 @@
     'Good taste, fresh coffee': 'طعم خوب، قهوه تازه',
     'Kimia Gallery interior': 'فضای داخلی کیمیا گالری',
     'Welcome': 'خوش آمدید',
-    'Moments worth enjoying.': 'لحظاتی که ارزش تجربه کردن دارند.',
+    'Moments worth enjoying.': 'لحظاتی که ارزش تجربه کردن دارند',
     'View the menu': 'مشاهده منو',
     'Reserve a table': 'رزرو میز',
     'Iran - Tehran - Velanjak · Open every day, 12:00 – 23:00': 'تهران - ولنجک · هر روز باز است، ۱۲:۰۰ تا ۲۳:۰۰',

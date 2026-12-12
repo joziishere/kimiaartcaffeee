@@ -17,7 +17,7 @@
     'Iced Coffee': 'قهوه سرد',
     'Tea & Herbal': 'چای و دمنوش',
     'Cold Drinks': 'نوشیدنی سرد',
-    'Milkshakes': 'میلکشیک',
+    'Milkshakes': 'شیک ها',
     'Toasts & Panini': 'تست و پنینی',
     'Our Info': ' اطلاعات ما',
     'Main navigation': 'ناوبری اصلی',

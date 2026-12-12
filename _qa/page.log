@@ -1,0 +1,2 @@
+[13500:27336:1203/232921.465:INFO:components\enterprise\browser\controller\chrome_browser_cloud_management_controller.cc:247] No machine level policy manager exists.
+[13500:25668:1203/232924.615:ERROR:components\headless\command_handler\headless_command_handler.cc:266] Failed to write file _qa/after-mobile.png: The system cannot find the path specified. (0x3)

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drag test</title>
+<link rel="stylesheet" href="../css/index.css">
+<link rel="stylesheet" href="../css/menu.css">
+<style>
+  body { margin: 0; }
+  .section-nav { padding: 0; margin: 0; }
+  .nav-shell { max-width: 100%; }
+</style>
+<script>
+  const d = new URLSearchParams(location.search).get('dir');
+  if (d) document.documentElement.dir = d;
+</script>
+</head>
+<body>
+<nav class="section-nav" aria-label="Menu categories">
+  <div class="nav-shell glass">
+    <ul class="nav-list">
+      <li><a class="nav-pill" href="#coffee"><span class="nav-num">01</span><span class="nav-text">Coffee</span></a></li>
+      <li><a class="nav-pill" href="#iced"><span class="nav-num">02</span><span class="nav-text">Iced Coffee</span></a></li>
+      <li><a class="nav-pill" href="#tea"><span class="nav-num">03</span><span class="nav-text">Tea &amp; Herbal</span></a></li>
+      <li><a class="nav-pill" href="#cold"><span class="nav-num">04</span><span class="nav-text">Cold Drinks</span></a></li>
+      <li><a class="nav-pill" href="#milkshakes"><span class="nav-num">05</span><span class="nav-text">Milkshakes</span></a></li>
+      <li><a class="nav-pill" href="#toasts"><span class="nav-num">06</span><span class="nav-text">Toasts &amp; Panini</span></a></li>
+      <li><a class="nav-pill nav-pill--book" href="#reservations"><span class="nav-num">07</span><span class="nav-text">Our Info</span></a></li>
+    </ul>
+  </div>
+</nav>
+<pre id="out">pending</pre>
+<script src="../js/menu.js"></script>
+<script>
+function pe(type, x) {
+  return new PointerEvent(type, {
+    bubbles: true, cancelable: true, pointerType: 'mouse',
+    button: 0, buttons: type === 'pointerup' ? 0 : 1,
+    clientX: x, clientY: 20
+  });
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+window.addEventListener('load', async () => {
+  const list = document.querySelector('.nav-list');
+  const a = list.querySelector('a');
+  const res = {
+    dir: getComputedStyle(list).direction,
+    overflowX: getComputedStyle(list).overflowX,
+    snap: getComputedStyle(list).scrollSnapType,
+    maxScroll: list.scrollWidth - list.clientWidth,
+    start: list.scrollLeft
+  };
+
+  // Which RTL scroll model does this browser use?
+  const p = document.createElement('div');
+  p.dir = 'rtl';
+  p.style.cssText = 'position:absolute;left:-9999px;top:0;width:40px;height:20px;overflow:auto;';
+  p.innerHTML = '<div style="width:120px;height:1px"></div>';
+  document.body.appendChild(p);
+  p.scrollLeft = -10;
+  res.rtlProbe = p.scrollLeft;
+  p.remove();
+
+  // Drag 40px to the left
+  a.dispatchEvent(pe('pointerdown', 200));
+  window.dispatchEvent(pe('pointermove', 160));
+  res.afterLeftDrag = list.scrollLeft;
+  res.cursorDuringDrag = getComputedStyle(list).cursor;
+  window.dispatchEvent(pe('pointerup', 160));
+  res.cursorAfterDrag = getComputedStyle(list).cursor;
+  res.clickKilledAfterDrag = !a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+  await wait(60);
+
+  // Drag 40px to the right from the start position
+  list.scrollLeft = 0;
+  res.startRight = list.scrollLeft;
+  a.dispatchEvent(pe('pointerdown', 100));
+  window.dispatchEvent(pe('pointermove', 140));
+  res.afterRightDrag = list.scrollLeft;
+  window.dispatchEvent(pe('pointerup', 140));
+  await wait(60);
+
+  // Plain click (no movement) must survive
+  list.scrollLeft = 0;
+  a.dispatchEvent(pe('pointerdown', 100));
+  window.dispatchEvent(pe('pointerup', 101));
+  res.plainClickKilled = !a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+
+  document.getElementById('out').textContent = JSON.stringify(res, null, 1);
+});
+</script>
+</body>
+</html>
